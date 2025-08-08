@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Liyonel — Portofolio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg-1: #0f0c29;
+      --bg-2: #24243e;
+      --accent: #00fff7;
+      --accent-2: #ff66c4;
+      --glass: rgba(255,255,255,0.04);
+      --card: rgba(255,255,255,0.03);
+      --text: #e6f7ff;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial; background:linear-gradient(135deg,var(--bg-1),var(--bg-2));color:var(--text);}
+    header{display:flex;justify-content:space-between;align-items:center;padding:14px 20px;background:rgba(0,0,0,0.25);backdrop-filter:blur(6px);position:sticky;top:0;border-bottom:1px solid rgba(255,255,255,0.04);z-index:40}
+    .brand{display:flex;align-items:center;gap:12px}
+    .brand img{height:40px;width:auto;display:block}
+    .brand h1{font-family:Orbitron, sans-serif;margin:0;font-size:20px;letter-spacing:1px;color:var(--accent)}
+    nav a{color:var(--text);text-decoration:none;margin-left:14px;padding:8px 10px;border-radius:8px;font-weight:600;opacity:0.92}
+    nav a:hover{background:linear-gradient(90deg, rgba(0,255,247,0.08), rgba(255,102,196,0.06));}
+    .container{max-width:1100px;margin:36px auto;padding:0 20px}
+    .hero{display:grid;grid-template-columns:1fr 360px;gap:28px;align-items:center}
+    .intro-card{padding:36px;border-radius:14px;background:linear-gradient(180deg,rgba(255,255,255,0.03),transparent);box-shadow:0 8px 30px rgba(0,0,0,0.6);}
+    .intro-card h2{margin:0;font-size:28px}
+    .lead{margin:8px 0 18px;color:rgba(230,247,255,0.9)}
+    .type {color:var(--accent);font-weight:700}
+    .buttons{display:flex;gap:12px}
+    .btn{display:inline-block;padding:10px 14px;border-radius:10px;background:linear-gradient(90deg,var(--accent),var(--accent-2));color:#06222b;text-decoration:none;font-weight:700}
+    .btn.outline{background:transparent;border:1px solid rgba(255,255,255,0.06);color:var(--text)}
+    .card{background:var(--card);padding:18px;border-radius:12px}
+    .profile-pic{width:100%;height:100%;background:linear-gradient(135deg,var(--accent),var(--accent-2));border-radius:12px;display:flex;align-items:center;justify-content:center;font-weight:800;color:#031317;font-size:36px}
+    section{margin-top:28px}
+    h3{color:var(--accent);margin-bottom:12px}
+    .projects{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+    .project{padding:14px;border-radius:12px;background:linear-gradient(180deg,rgba(255,255,255,0.02),transparent);border:1px solid rgba(255,255,255,0.03)}
+    .project h4{margin:6px 0 8px}
+    .tags{display:flex;gap:8px;flex-wrap:wrap}
+    .tag{font-size:12px;padding:6px 8px;border-radius:999px;background:rgba(255,255,255,0.03)}
+    footer{margin:48px 0 80px;text-align:center;color:rgba(230,247,255,0.7)}
+    @media (max-width:900px){.hero{grid-template-columns:1fr;}.brand h1{font-size:18px}}
+    .neon-underline{display:inline-block;position:relative}
+    .neon-underline:after{content:'';position:absolute;left:0;right:0;bottom:-6px;height:4px;border-radius:4px;background:linear-gradient(90deg,var(--accent),var(--accent-2));filter:blur(6px);opacity:0.7;transform:scaleX(0);transform-origin:left;transition:transform .45s cubic-bezier(.2,.9,.3,1)}
+    .neon-underline:hover:after{transform:scaleX(1)}
+    .blob{position:absolute;pointer-events:none;filter:blur(40px);opacity:0.12}
+    .blob.b1{width:260px;height:260px;right:-60px;top:-40px;background:linear-gradient(45deg,var(--accent),var(--accent-2));border-radius:50%}
+    .blob.b2{width:180px;height:180px;left:-40px;bottom:40px;background:linear-gradient(45deg,#7b61ff,#00fff7);}
+    .click-effect{position:fixed;border-radius:50%;background:radial-gradient(circle, rgba(255,255,255,0.8), transparent);width:100px;height:100px;margin-left:-50px;margin-top:-50px;pointer-events:none;animation:clickFade .6s ease-out forwards}
+    @keyframes clickFade{0%{transform:scale(.5);opacity:1}100%{transform:scale(2);opacity:0}}
+    .skill{margin-bottom:10px}
+    .bar{height:12px;background:rgba(255,255,255,0.05);border-radius:8px;overflow:hidden}
+    .bar > i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--accent-2));width:0}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <img src="https://iili.io/FsaUmqQ.jpg" alt="Yonz Logo">
+      <h1>Liyonel</h1>
+      <div style="font-size:12px;color:rgba(230,247,255,0.6)">Web Developer</div>
+    </div>
+    <nav>
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <a href="#contact">Contact</a>
+      <a href="#" id="themeToggle" title="Toggle theme">🌓</a>
+    </nav>
+  </header>
+  <div class="container">
+    <div class="hero">
+      <div class="intro-card">
+        <h2>Halo, saya <span class="neon-underline">Liyonel</span></h2>
+        <p class="lead">Web developer &amp; creative UI tinkerer — saya membuat website modern, animatif, dan performa baik. <span class="type" id="typed">Frontend • UI • API</span></p>
+        <div class="buttons">
+          <a class="btn" href="#projects">Lihat Proyek</a>
+          <a class="btn outline" href="https://wa.me/6281430089113" target="_blank">Chat WhatsApp</a>
+        </div>
+        <section id="about" style="margin-top:22px">
+          <h3>Tentang Saya</h3>
+          <p>Saya Liyonel Albretus Ginting Manik — lulusan SMK GBKP. Fokus saya pada HTML, CSS, JavaScript, integrasi API, dan desain antarmuka. Saya suka bereksperimen dengan animasi micro-interaction dan pengalaman pengguna yang cepat.</p>
+        </section>
+      </div>
+      <aside class="card" style="height:100%;display:flex;flex-direction:column;gap:12px">
+        <div class="profile-pic">LG</div>
+        <div>
+          <strong>Lokasi</strong>
+          <div style="font-size:14px;color:rgba(230,247,255,0.75)">Indonesia</div>
+        </div>
+        <div>
+          <strong>Skills</strong>
+          <div style="margin-top:8px">
+            <div class="skill"><div style="display:flex;justify-content:space-between;font-size:13px"><span>HTML & CSS</span><span>95%</span></div><div class="bar"><i style="width:95%"></i></div></div>
+            <div class="skill"><div style="display:flex;justify-content:space-between;font-size:13px"><span>JavaScript</span><span>92%</span></div><div class="bar"><i style="width:92%"></i></div></div>
+            <div class="skill"><div style="display:flex;justify-content:space-between;font-size:13px"><span>API / HTTP</span><span>90%</span></div><div class="bar"><i style="width:90%"></i></div></div>
+          </div>
+        </div>
+      </aside>
+    </div>
+    <section id="projects">
+      <h3>Proyek Unggulan</h3>
+      <div class="projects">
+        <div class="project">
+          <h4>Website Builder AI</h4>
+          <p>Tool sederhana untuk membuat halaman marketing otomatis menggunakan template &amp; integrasi API.</p>
+          <div class="tags"><span class="tag">HTML</span><span class="tag">JS</span><span class="tag">API</span></div>
+        </div>
+        <div class="project">
+          <h4>Chatbot WhatsApp</h4>
+          <p>Integrasi WhatsApp API untuk automasi pesan dan layanan pelanggan.</p>
+          <div class="tags"><span class="tag">Node.js</span><span class="tag">WhatsApp</span></div>
+        </div>
+        <div class="project">
+          <h4>Dashboard IoT</h4>
+          <p>Dashboard realtime untuk visualisasi data sensor dan kontrol perangkat.</p>
+          <div class="tags"><span class="tag">IoT</span><span class="tag">Realtime</span></div>
+        </div>
+        <div class="project">
+          <h4>Link Penjualan</h4>
+          <p>Website penjualan &amp; promosi layanan panel WA dan lainnya.</p>
+          <div class="tags"><span class="tag">HTML</span><span class="tag">CSS</span></div>
+          <a class="btn outline" style="margin-top:10px;display:inline-block" href="https://kobdiwl.github.io/yonzweb.github.io/" target="_blank">Kunjungi</a>
+        </div>
+      </div>
+    </section>
+    <section id="skills">
+      <h3>Keahlian &amp; Tools</h3>
+      <p>HTML, CSS, JavaScript, Git, GitHub, Canva, Figma, integrasi API, dan dasar-dasar Web3/Blockchain (eksperimen).</p>
+    </section>
+    <section id="contact">
+      <h3>Kontak</h3>
+      <p>Hubungi saya lewat WhatsApp atau GitHub. Klik tombol di bawah untuk chat langsung atau lihat repo saya.</p>
+      <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:8px">
+        <a class="btn" href="https://wa.me/6281430089113" target="_blank">WhatsApp</a>
+        <a class="btn outline" href="https://github.com/kobdiwl/yonzweb.github.io" target="_blank">Contoh Referensi</a>
+      </div>
+    </section>
+    <footer>
+      Dibuat dengan ❤️ — Liyonel • <small style="opacity:0.8">Versi kustom berdasarkan file yang Anda upload + referensi desain</small>
+    </footer>
+  </div>
+  <div class="blob b1"></div>
+  <div class="blob b2"></div>
+  <script>
+    const types = ['Frontend', 'UI Designer', 'API Integrator', 'Creative Coder'];
+    let ti = 0, pos = 0, forward = true;
+    const el = document.getElementById('typed');
+    function tick(){
+      const word = types[ti];
+      if(forward){ pos++; if(pos>=word.length){ forward=false; setTimeout(tick,900); return; }}
+      else{ pos--; if(pos===0){ forward=true; ti=(ti+1)%types.length; }}
+      el.textContent = word.slice(0,pos);
+      setTimeout(tick, forward?120:60);
+    }
+    tick();
+    document.addEventListener('click', function(e){
+      const effect = document.createElement('div');
+      effect.className = 'click-effect';
+      effect.style.left = e.pageX + 'px';
+      effect.style.top = e.pageY + 'px';
+      document.body.appendChild(effect);
+      setTimeout(()=> effect.remove(), 700);
+    });
+    const themeToggle = document.getElementById('themeToggle');
+    let dark = true;
+    themeToggle.addEventListener('click', (e)=>{ e.preventDefault(); dark = !dark; if(!dark){ document.documentElement.style.setProperty('--bg-1','#f6f8ff'); document.documentElement.style.setProperty('--bg-2','#e6eef9'); document.documentElement.style.setProperty('--text','#07202a'); } else { document.documentElement.style.setProperty('--bg-1','#0f0c29'); document.documentElement.style.setProperty('--bg-2','#24243e'); document.documentElement.style.setProperty('--text','#e6f7ff'); } });
+    document.querySelectorAll('a[href^="#"]').forEach(a=> a.addEventListener('click', function(e){ const href = this.getAttribute('href'); if(href==='#') return; e.preventDefault(); document.querySelector(href).scrollIntoView({behavior:'smooth',block:'start'}); }));
+  </script>
+</body>
+</html>
